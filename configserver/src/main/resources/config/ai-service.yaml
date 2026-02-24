@@ -1,0 +1,34 @@
+spring:
+  data:
+    mongodb:
+      uri: ${AI_DB_URI}
+      database: ${AI_DB_NAME}
+  rabbitmq:
+    host: ${HOST_NAME}
+    port: ${PORT_NUM}
+    username: ${RABBIT_USERNAME}
+    password: ${RABBIT_PASSWORD}
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${DEFAULT_ZONE_URL}
+  instance:
+    hostname: localhost
+    instance-id: ${eureka.instance.hostname}:${spring.application.name}:${server.port}
+
+rabbitmq:
+  exchange:
+    name: ${EXCHANGE_NAME}
+  queue:
+    name: ${QUEUE_NAME}
+  routing:
+    key: ${ROUTING_KEY}
+
+gemini:
+  api:
+    url: ${GEMINI_API_URL}
+    key: ${GEMINI_API_KEY}
